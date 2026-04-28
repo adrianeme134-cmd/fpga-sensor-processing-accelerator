@@ -329,51 +329,6 @@ xcrg -dir xsim.covdb -report_dir xcrg_report -report_format html
 | `groups.html` | Vivado XSim coverage group summary |
 | `grp0.html` | Detailed coverpoint report for `DSP_tb::dsp_cover_group` |
 
-## Recommended Repository Structure
-
-The current project is still small, but the repo should be organized like this as it grows:
-
-```text
-fpga-sensor-processing-accelerator/
-├── README.md
-├── Makefile
-├── .gitignore
-│
-├── rtl/
-│   └── DSP_block.sv
-│
-├── tb/
-│   └── DSP_tb.sv
-│
-├── models/
-│   └── Moving_average_FIR_golden.m
-│
-├── docs/
-│   ├── design_notes.md
-│   ├── coverage_summary.md
-│   └── images/
-│       └── coverage_dashboard.png
-│
-└── results/
-    └── sample_sim_output.txt
-```
-
-Generated simulation and coverage artifacts should usually stay out of the root directory.
-
-Recommended files to avoid committing directly:
-
-```text
-.Xil/
-xsim.covdb/
-xcrg_report/
-*.vcd
-*.wdb
-*.jou
-*.log
-```
-
-A screenshot or short Markdown summary of the coverage report is usually cleaner for GitHub than committing the full generated HTML report.
-
 ## Known WIP Notes
 
 This repository is intentionally labeled as WIP because the DSP block is still being developed as part of a larger FPGA sensor processing accelerator.
@@ -396,7 +351,7 @@ Planned improvements:
 4. Add an AXI-Stream wrapper around the DSP block.
 5. Add `tvalid`, `tready`, and output-valid pipeline behavior.
 6. Integrate the DSP block into the larger Zynq AXI/DMA accelerator design.
-7. Add coverage screenshots and waveform screenshots under `docs/images/`.
+
 
 ## Skills Demonstrated
 
